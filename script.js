@@ -859,6 +859,26 @@ let sortBy = "default";
 let limit = 4;
 
 
+
+
+
+
+
+
+
+
+//////////////////////////////////////////////////////////////
+let query = "";
+
+const searchInput = document.querySelector("#project-search");
+const clearSearchButton = document.querySelector("#clear-search");
+/////////////////////////////////////////////////////////////////
+
+
+
+
+
+
 // Задание 07. Создаём одну карточку проекта.
 
 function createProjectCard(project) {
@@ -981,6 +1001,32 @@ function filterByTechnology(projectsToFilter, technology = "all") {
 }
 
 
+// Поиск проектов по названию, описанию и технологиям.
+
+function searchProjects(projectsToSearch, query = "") {
+
+    const searchText = query.trim().toLowerCase();
+
+    if (searchText === "") {
+        return projectsToSearch;
+    }
+
+    return projectsToSearch.filter(function(project) {
+
+        const title = project.title.toLowerCase();
+        const description = project.description.toLowerCase();
+
+        const technologyFound = project.technologies.some(function(tech) {
+            return tech.toLowerCase().includes(searchText);
+        });
+
+        return title.includes(searchText) ||
+               description.includes(searchText) ||
+               technologyFound;
+    });
+}
+
+
 // Задание 11. Сортировка проектов.
 
 function sortProjects(projectsToSort, sortBy = "default") {
@@ -1062,7 +1108,9 @@ function updateEmptyState(filteredProjects) {
 
 function updateProjects() {
 
-    let filteredProjects = filterProjects(projects, category);
+    let filteredProjects = searchProjects(projects, query);
+
+    filteredProjects = filterProjects(filteredProjects, category);
 
     filteredProjects = filterByTechnology(
         filteredProjects,
@@ -1147,3 +1195,314 @@ document.querySelector("#stat-projects").textContent =
     projects.length;
 
 console.log("Лабораторная работа №12 завершена");
+
+
+searchInput.addEventListener("input", function() {
+
+    query = searchInput.value;
+
+    limit = 4;
+
+    updateProjects();
+});
+
+
+clearSearchButton.addEventListener("click", function() {
+
+    searchInput.value = "";
+
+    query = "";
+
+    limit = 4;
+
+    updateProjects();
+});
+
+// Счётчик символов сообщения
+
+const messageInput = document.querySelector("#contact-message");
+const messageCount = document.querySelector("#message-count");
+
+messageInput.addEventListener("input", function() {
+    messageCount.textContent = messageInput.value.length;
+});
+
+// 12 ////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////
+// Проверка сообщения
+
+function validateMessage(message) {
+    const cleanMessage = message.trim();
+
+    return cleanMessage.length >= 10 && cleanMessage.length <= 500;
+}
+
+const messageError = document.querySelector("#message-error");
+
+messageInput.addEventListener("input", function() {
+    const isValid = validateMessage(messageInput.value);
+
+    if (!isValid) {
+        showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
+    } else {
+        showResult(messageInput, messageError, "");
+    }
+});
+
+// Задание 07. Получение данных формы
+const contactForm = document.querySelector("#contact-form");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // Проверка имени
+    const isNameValid = validateName(nameInput.value);
+
+    if (!isNameValid) {
+        showResult(nameInput, nameError, "Введите корректное имя.");
+//        return;
+    }
+
+    // Проверка Email
+    const isEmailValid = validateEmail(emailInput.value);
+
+    if (!isEmailValid) {
+        showResult(emailInput, emailError, "Введите корректный Email.");
+//        return;
+    } else {
+        showResult(emailInput, emailError, "");
+    }
+
+    // Проверка телефона
+    const isPhoneValid = validatePhone(phoneInput.value);
+
+    if (!isPhoneValid) {
+        showResult(phoneInput, phoneError, "Введите корректный номер телефона.");
+//       return;
+    } else {
+        showResult(phoneInput, phoneError, "");
+    }
+
+// 13  13   13 ////////////////////////////////////////////
+//////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////
+// Проверка услуги
+const isServiceValid = validateService(serviceInput.value);
+
+if (!isServiceValid) {
+    showResult(serviceInput, serviceError, "Выберите услугу.");
+} else {
+    showResult(serviceInput, serviceError, "");
+}
+
+// Проверка сообщения
+const isMessageValid = validateMessage(messageInput.value);
+
+if (!isMessageValid) {
+    showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
+} else {
+    showResult(messageInput, messageError, "");
+}
+
+// Проверка согласия
+const isConsentValid = validateConsent(consentInput);
+
+if (!isConsentValid) {
+    showResult(consentInput, consentError, "Необходимо дать согласие.");
+} else {
+    showResult(consentInput, consentError, "");
+}
+
+// Если хотя бы одна проверка не пройдена, останавливаем отправку
+// if (!isServiceValid || !isMessageValid || !isConsentValid) {
+//     return;
+// }
+// 13 задание 
+const isFormValid =
+    isNameValid &&
+    isEmailValid &&
+    isPhoneValid &&
+    isServiceValid &&
+    isMessageValid &&
+    isConsentValid;
+
+if (!isFormValid) {
+    return;
+}
+
+    // Получение данных формы
+    const formData = new FormData(contactForm);
+    const formDataObject = Object.fromEntries(formData);
+
+    console.log(formDataObject);
+});
+
+// Задание 08. Проверка имени
+
+function validateName(name) {
+    const trimmedName = name.trim();
+
+    const nameRegex = /^[а-яА-ЯёЁa-zA-Z -]+$/;
+
+    if (trimmedName.length < 2 || trimmedName.length > 50) {
+        return false;
+    }
+
+    return nameRegex.test(trimmedName);
+}
+
+function showResult(input, error, message) {
+    error.textContent = message;
+
+    input.classList.toggle("invalid", message !== "");
+    input.classList.toggle("valid", message === "");
+
+    input.setAttribute("aria-invalid", message !== "");
+
+    return message === "";
+}
+
+const nameInput = document.querySelector("#contact-name");
+const nameError = document.querySelector("#name-error");
+
+nameInput.addEventListener("input", function() {
+    const isValid = validateName(nameInput.value);
+
+    if (!isValid) {
+        showResult(nameInput, nameError, "Введите имя от 2 до 50 символов. Используйте только буквы, пробелы и дефисы.");
+    } else {
+        showResult(nameInput, nameError, "");
+    }
+});
+// Задание 09. Проверка Email
+
+function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return emailRegex.test(email);
+}
+
+const emailInput = document.querySelector("#contact-email");
+const emailError = document.querySelector("#email-error");
+
+emailInput.addEventListener("input", function() {
+    const isValid = validateEmail(emailInput.value);
+
+    if (!isValid) {
+        showResult(emailInput, emailError, "Введите корректный Email.");
+    } else {
+        showResult(emailInput, emailError, "");
+    }
+});
+
+// Задание 10. Проверка телефона
+
+function validatePhone(phone) {
+    const cleanPhone = phone.trim().replace(/[\s()-]/g, "");
+
+    const phoneRegex = /^\+996\d{9}$/;
+
+    return phoneRegex.test(cleanPhone);
+}
+
+const phoneInput = document.querySelector("#contact-phone");
+const phoneError = document.querySelector("#phone-error");
+
+phoneInput.addEventListener("input", function() {
+    const isValid = validatePhone(phoneInput.value);
+
+    if (!isValid) {
+        showResult(phoneInput, phoneError, "Введите корректный номер телефона.");
+    } else {
+        showResult(phoneInput, phoneError, "");
+    }
+});
+// Задание 11. Маска номера телефона
+
+phoneInput.addEventListener("input", function() {
+    let digits = phoneInput.value.replace(/\D/g, "");
+
+    if (phoneInput.value.trim().startsWith("+996")) {
+        digits = digits.slice(3);
+    }
+
+    digits = digits.slice(0, 9);
+
+    let result = "";
+
+    if (digits.length > 0) {
+        result = `+996 (${digits.slice(0, 3)}`;
+    }
+
+    if (digits.length > 3) {
+        result += `) ${digits.slice(3, 6)}`;
+    }
+
+    if (digits.length > 6) {
+        result += `-${digits.slice(6, 9)}`;
+    }
+
+    phoneInput.value = result;
+});
+
+// Задание 12. Проверка услуги
+
+function validateService(service) {
+    return service !== "";
+}
+
+const serviceInput = document.querySelector("#contact-service");
+const serviceError = document.querySelector("#service-error");
+
+serviceInput.addEventListener("change", function() {
+    const isValid = validateService(serviceInput.value);
+
+    if (!isValid) {
+        showResult(serviceInput, serviceError, "Выберите услугу.");
+    } else {
+        showResult(serviceInput, serviceError, "");
+    }
+});
+
+
+// Проверка согласия
+
+const consentInput = document.querySelector("#contact-consent");
+const consentError = document.querySelector("#consent-error");
+
+function validateConsent(consent) {
+    return consent.checked;
+}
+
+consentInput.addEventListener("change", function() {
+    const isValid = validateConsent(consentInput);
+
+    if (!isValid) {
+        showResult(consentInput, consentError, "Необходимо дать согласие.");
+    } else {
+        showResult(consentInput, consentError, "");
+    }
+});
+
+// Задание 14. Автоматический выбор услуги
+
+const serviceButtons = document.querySelectorAll(".service-button");
+
+serviceButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const service = button.dataset.service;
+
+        serviceInput.value = service;
+
+        document.querySelector("#contact").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        nameInput.focus();
+    });
+
+});
