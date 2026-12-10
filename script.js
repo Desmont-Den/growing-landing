@@ -70,17 +70,20 @@ developer.services = [
     {
         icon: "◈",
         title: "Лендинги",
-        description: "Современные одностраничные сайты с понятной структурой."
+        description: "Современные одностраничные сайты с понятной структурой.",
+        value: "landing"
     },
     {
         icon: "▦",
-        title: "Адаптивная вёрстка",
-        description: "Аккуратные интерфейсы для телефона, планшета и компьютера."
+        title: "Разработка сайта",
+        description: "Создание адаптивных сайтов для разных устройств.",
+        value: "website"
     },
     {
         icon: "⌘",
-        title: "Интерактивность",
-        description: "Кнопки, формы и динамические элементы — скоро на JavaScript."
+        title: "Веб-дизайн",
+        description: "Создание удобных и привлекательных интерфейсов.",
+        value: "design"
     }
 ];
 
@@ -403,11 +406,36 @@ function createServiceCard(service, index) {
     arrow.classList.add("card-arrow");
     arrow.textContent = "↗";
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 14 задание .................
+    // Кнопка заказа услуги
+const button = document.createElement("button");
+
+button.type = "button";
+button.classList.add("service-button");
+button.textContent = "Заказать";
+button.dataset.service = service.value;
+
     article.appendChild(icon);
     article.appendChild(number);
     article.appendChild(title);
     article.appendChild(description);
     article.appendChild(arrow);
+
+    article.appendChild(button);
 
     return article;
 }
@@ -429,7 +457,8 @@ renderServices(developer.services);
 developer.services.push({
     icon: "⚙",
     title: "Веб-приложения",
-    description: "Разработка интерактивных веб-приложений."
+    description: "Разработка интерактивных веб-приложений.",
+    value: "web-app"
 });
 renderSkills(developer.skills);
 renderServices(developer.services);
