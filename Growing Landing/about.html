@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="about.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <div class="logo"><span class="logo1">Growing</span> <span class="logo2">Landing</span></div>
+        <div class="nav">
+            <a class="naviki" href="main.html">Главная</a>
+            <a class="naviki" href="">Проекты</a>
+            <a class="naviki" href="about.html">Обо мне</a>
+            <a class="naviki" href="">Контакты</a>
+        </div>
+    </div>
+
+    <section class="information">
+        <div class="about">
+            <p class="abme">ОБО МНЕ</p>
+            <h1 id="name">Загрузка...</h1>
+            <p class="profession" id="profession"></p>
+            <span id="city"></span> <br>
+            <span><span id="age"> </span> лет</span> <br>
+            <span id="student"></span>
+
+            <br><span id="teacher"></span>
+            <p class="profile-description" id="description"></p>
+        </div>
+        <img src="image.png" alt="" width="300px">
+    </section>
+    <section class="section-block">
+     <div class="section-heading">
+                <h2>Моя статистика</h2>
+                <p>Немного цифр о моём обучении и проектах</p>
+            </div>
+             <div class="stats-grid">
+                <article class="stat-card blue">
+                    <div class="stat-icon">▱</div>
+                    <strong id="total-projects">0</strong>
+                    <h3>Всего проектов</h3>
+                    <p>Завершённые и новые</p>
+                </article>
+                <article class="stat-card green">
+                    <div class="stat-icon">✓</div>
+                    <strong id="projects">0</strong>
+                    <h3>Завершено</h3>
+                    <p>Готовые проекты</p>
+                </article>
+                <article class="stat-card purple">
+                    <div class="stat-icon">▥</div>
+                    <strong id="average">0</strong>
+                    <h3>В среднем за месяц</h3>
+                    <p>Проектов за период</p>
+                </article>
+                <article class="stat-card yellow">
+                    <div class="stat-icon">▦</div>
+                    <strong id="months">0</strong>
+                    <h3>Месяцев обучения</h3>
+                    <p>Продолжаю развиваться</p>
+                </article>
+    </section>
+    <section class="last-info">
+        <h2>Информация обо мне</h2>
+        <div class="details-card">
+                <div class="detail-row"><span>Имя</span><strong id="detail-name"></strong></div>
+                <div class="detail-row"><span>Профессия</span><strong id="detail-profession"></strong></div>
+                <div class="detail-row"><span>Город</span><strong id="detail-city"></strong></div>
+                <div class="detail-row"><span>Возраст</span><strong id="detail-age"></strong></div>
+                <div class="detail-row"><span>Студент</span><strong id="detail-student"></strong></div>
+                <div class="detail-row"><span>Проект</span><strong id="project-name"></strong></div>
+            </div>
+    </section>
+
+    <a class="back-button" href="main.html"><span aria-hidden="true">←</span> На главную</a>
+
+    
+<section class="section-block task-section">
+
+    <div class="task-card">
+        <h3>Информация о разработчике</h3>
+        <div class="detail-row">
+            <span>Статус разработчика</span>
+            <strong id="developer-status"></strong>
+        </div>
+        <div class="detail-row">
+            <span>Возрастная категория</span>
+            <strong id="age-status"></strong>
+        </div>
+
+        <h3>Доступ и стоимость услуги</h3>
+        <div class="detail-row">
+            <span>Доступ к услуге</span>
+            <strong id="access-status"></strong>
+        </div>
+        <div class="detail-row">
+            <span>Итоговая стоимость</span>
+            <strong id="final-price"></strong>
+        </div>
+
+        <h3>Категория проекта</h3>
+        <label for="project-category">Выберите категорию:</label>
+        <select id="project-category">
+            <option value="web" selected>Веб-сайт</option>
+            <option value="mobile" >Мобильное приложение</option>
+            <option value="game">Игра</option>
+            <option value="other">Другая категория</option>
+        </select>
+
+        <div class="detail-row">
+            <span>Выбранная категория</span>
+            <strong id="category-result"></strong>
+        </div>
+        <p id="category-description"></p>
+
+        <h3>Статус проекта</h3>
+        <div class="detail-row">
+            <span>Состояние</span>
+            <strong id="completion-status"></strong>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
