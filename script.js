@@ -1,0 +1,1149 @@
+
+console.log("Лабораторная работа №8");
+
+const developer = {
+    name: "Денис",
+    position: "Веб-разработчик",
+    age: 18,
+    projectCount: 8,
+    monthsLearning: 2,
+    skil: 4,
+    isAvailable: true,
+  
+    contacts: {
+        email: "student@example.com",
+        phone: "+996888888888",
+        city: "Бишкек"
+    },
+    skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"]
+};
+
+// const mmm = "name";
+
+// developer.mmm = "name"
+// developer[mmm] = "Denis"
+
+
+
+
+for (let i = 0; i < developer.skills.length; i++) {
+    console.log(developer.skills[i]);
+}
+let oldSkill = developer.skills[2];
+
+developer.skills[2] = "TypeScript" ;
+
+developer.skills.push("React");
+// document.querySelector("#skills-count").textContent =
+//    developer.skills.length;
+console.log("Новая длина массива:", developer.skills.length);
+console.log("Добавленный элемент:", developer.skills[developer.skills.length - 1]);
+let removedSkill = developer.skills.pop();
+// document.querySelector("#skills-count").textContent =
+//    developer.skills.length;
+console.log(removedSkill);
+console.log(developer.skills);
+
+let i = 0;
+ while (i < developer.skills.length) {
+    console.log(developer. skills[i] ) ;
+    i++;
+}
+
+for (const skill of developer.skills) {
+    console.log(skill)
+}
+
+
+const skillsList = document.querySelector("#skills-list");
+
+for (let i = 0; i < developer.skills.length; i++) {
+    const span = document.createElement("span");
+
+    span.classList.add("skill"); // coхраняем класс в css
+    span.textContent = developer.skills[i];
+
+    skillsList.appendChild(span);
+}
+// Задание 11. Массив услуг
+developer.services = [
+    {
+        icon: "◈",
+        title: "Лендинги",
+        description: "Современные одностраничные сайты с понятной структурой."
+    },
+    {
+        icon: "▦",
+        title: "Адаптивная вёрстка",
+        description: "Аккуратные интерфейсы для телефона, планшета и компьютера."
+    },
+    {
+        icon: "⌘",
+        title: "Интерактивность",
+        description: "Кнопки, формы и динамические элементы — скоро на JavaScript."
+    }
+];
+
+// // Задание 14. Добавление четвёртой услуги
+// developer.services.push({
+//     icon: "⚙",
+//     title: "Веб-приложения",
+//     description: "Разработка интерактивных веб-приложений."
+// });
+
+// // Задание 13. Создание карточек услуг
+// const servicesList = document.querySelector("#services-list");
+
+// for (let i = 0; i < developer.services.length; i++) {
+//     const service = developer.services[i];
+
+//     // Создаём карточку
+//     const article = document.createElement("article");
+//     article.classList.add("service-card");
+
+//     // Иконка
+//     const icon = document.createElement("span");
+//     icon.classList.add("service-icon");
+//     icon.textContent = service.icon;
+
+//     // Номер карточки
+//     const number = document.createElement("span");
+//     number.classList.add("card-number");
+//     number.textContent = String(i + 1).padStart(2, "0");
+
+//     // Заголовок
+//     const title = document.createElement("h3");
+//     title.textContent = service.title;
+
+//     // Описание
+//     const description = document.createElement("p");
+//     description.textContent = service.description;
+
+//     // Стрелка
+//     const arrow = document.createElement("span");
+//     arrow.classList.add("card-arrow");
+//     arrow.textContent = "↗";
+
+//     // Добавляем элементы в карточку по порядку
+//     article.appendChild(icon);
+//     article.appendChild(number);
+//     article.appendChild(title);
+//     article.appendChild(description);
+//     article.appendChild(arrow);
+
+//     // Добавляем карточку в контейнер
+//     servicesList.appendChild(article);
+// }
+// console.log("Первая услуга:", developer.services[0].title);
+// console.log("Количество услуг:", developer.services.length);
+
+
+// for (let i = 0; i < developer.skills.length; i++) {
+//     console.log(developer.skills[i]);
+// }
+// console.log(developer. skills [0] ) ;
+// console.log(developer. skills [1] ) ;
+// console. log(developer. skills [2] ) ;
+
+console.log("Имя:", developer.name);
+console.log("Профессия:", developer.position);
+
+
+
+console.log("Тип имени:", typeof developer.name);
+console.log("Тип возраста:", typeof developer.age);
+console.log("Тип количества проектов:", typeof developer.projectCount);
+console.log("Тип статуса:", typeof developer.isAvailable);
+
+
+console.log("Email:", developer.contacts.email);
+console.log("Телефон:", developer.contacts.phone);
+console.log("Город:", developer.contacts.city);
+
+
+
+
+
+
+
+
+console.log("Имя:", developer["name"]);
+console.log("Город:", developer["contacts"]["city"]);
+
+
+console.log("Прежняя профессия:", developer.position);
+
+developer["position"] = "JavaScript Developer";
+
+console.log("Новая профессия:", developer.position);
+console.log("Количество проектов:", developer.projectCount);
+console.log("Месяцев обучения:", developer.monthsLearning);
+
+
+developer.status = "Учусь и работаю";
+developer.contacts["telegram"] = "@student_demo";
+
+console.log("Статус:", developer.status);
+console.log("Telegram:", developer.contacts.telegram);
+
+
+
+console.log("Есть portfolioUrl:", "portfolioUrl" in developer);
+console.log("Есть contacts:", "contacts" in developer);
+console.log("Есть email в contacts:", "email" in developer.contacts);
+
+
+developer.middleName = undefined;
+developer.contacts.telegram = null;
+
+console.log("Есть middleName:", "middleName" in developer);
+console.log(
+    "middleName равен undefined:",
+    developer.middleName === undefined
+);
+
+console.log("Есть telegram:", "telegram" in developer.contacts);
+console.log(
+    "telegram равен null:",
+    developer.contacts.telegram === null
+);
+
+
+developer.tempNote = "Временная заметка";
+delete developer.tempNote;
+
+console.log("Есть tempNote:", "tempNote" in developer);
+console.log("Значение tempNote:", developer.tempNote);
+
+
+document.querySelector("#developer-name").textContent =
+    "Привет! Я " + developer.name + " 👋";
+
+
+
+
+
+
+document.querySelector("#developer-city").textContent =
+    "Город: " + developer.contacts.city;
+
+document.querySelector("#developer-email").textContent =
+    "Email: " + developer.contacts.email;
+
+document.querySelector("#stat-projects").textContent =
+    developer.projectCount;
+
+document.querySelector("#stat-experience").textContent =
+    developer.monthsLearning;
+
+document.querySelector("#stat-skills").textContent =
+    developer.skil;
+
+
+if (developer.isAvailable === true) {
+    document.querySelector("#developer-status").textContent =
+        "Открыт к новым проектам";
+} else {
+    document.querySelector("#developer-status").textContent =
+        "Сейчас не принимаю проекты";
+}
+
+console.log("Итоговый объект:", developer);
+console.log("Лабораторная работа №8 завершена");
+
+
+
+// лабораторная номер 10 
+
+//1
+function sayHello() {
+    console.log("Привет, Growing Landing!")
+}
+
+sayHello();
+sayHello();
+
+
+// 2
+function greet(name) {
+    console.log(`Привет, ${name}!`)
+}
+
+greet("Айбек");
+greet("Алина");
+
+
+// 3
+function calculateTotal(price, quantity) {
+    return price * quantity
+}
+
+const total = calculateTotal(500, 3)
+console.log(total)
+
+
+//4
+function calculateDiscount(price, percent) {
+    return price - price * percent / 100
+}
+
+const finalPrice = calculateDiscount(1000, 15);
+console.log(finalPrice); 
+
+
+// 5 с ретурн и без
+function printNumber() {
+    console.log(25)
+}
+
+function returnNumber() {
+    return 10
+}
+
+const a = printNumber();
+const b = returnNumber();
+
+console.log(a);
+console.log(b);
+
+
+// 6 лок переменные 
+function getDeveloperInfo() {
+    const info = developer.name;
+    return info;
+}
+
+console.log(getDeveloperInfo());
+
+
+
+// 7 функция экспрешин 
+const getProjectCount = function () {
+    return developer.projectCount;
+}
+
+console.log(getProjectCount());
+
+
+// 8 стрелочнная
+const getExperience = () => developer.monthsLearning;
+console.log(getExperience());
+
+
+// 9 сравнение
+function first() {
+    return "Java Script";
+}
+
+const second = function() {
+    return "Java Script";
+}
+
+const third = () => "Java Script";
+
+console.log(first(), second(), third())
+
+
+// 10 
+function showSkills(skills) {
+    for (let i = 0; i < developer.skills.length; i++) {
+        console.log(developer.skills[i])
+    }
+}
+
+showSkills(developer.skills);
+
+
+// 11 
+function createSkillTag(skill) {
+    const span = document.createElement("span");
+    
+    span.classList.add("skill");
+    span.textContent = skill;
+
+    return span;
+}
+
+
+// 12
+function renderSkills(skills) {
+    const skillsList = document.querySelector("#skills-list");
+
+    skillsList.replaceChildren();
+
+    for (let i = 0; i < skills.length; i++) {
+        skillsList.appendChild(createSkillTag(skills[i]));
+    }
+}
+
+renderSkills(developer.skills)
+
+
+//13
+
+function createServiceCard(service, index) {
+    const article = document.createElement("article");
+    article.classList.add("service-card");
+
+    const icon = document.createElement("span");
+    icon.classList.add("service-icon");
+    icon.textContent = service.icon;
+
+    const number = document.createElement("span");
+    number.classList.add("card-number");
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const title = document.createElement("h3");
+    title.textContent = service.title;
+
+    const description = document.createElement("p");
+    description.textContent = service.description;
+
+    const arrow = document.createElement("span");
+    arrow.classList.add("card-arrow");
+    arrow.textContent = "↗";
+
+    article.appendChild(icon);
+    article.appendChild(number);
+    article.appendChild(title);
+    article.appendChild(description);
+    article.appendChild(arrow);
+
+    return article;
+}
+
+
+// 14
+function renderServices(services) {
+    const servicesList = document.querySelector("#services-list");
+    servicesList.replaceChildren();
+
+    for (let i = 0; i < services.length; i++) {
+        servicesList.appendChild(createServiceCard(services[i], i));
+    }
+}
+renderServices(developer.services);
+
+
+//15
+developer.services.push({
+    icon: "⚙",
+    title: "Веб-приложения",
+    description: "Разработка интерактивных веб-приложений."
+});
+renderSkills(developer.skills);
+renderServices(developer.services);
+
+
+
+
+// ___________________________________________//
+//Лабораторная работа номер 11 
+//____________________________________________//
+
+
+// task 2 Находим кнопку темы
+
+const themeBtn = document.querySelector("#theme-toggle");
+console.log(themeBtn);
+
+
+//task 3-5 Реакция на click
+
+themeBtn.addEventListener( "click", (event) => {
+    console.log(event.type);
+    console.log(event.target);
+
+        document.body.classList.toggle("dark");
+
+         const isDark = document.body.classList.contains("dark");
+
+    themeBtn.textContent = isDark ? "☀️" : "🌙";
+
+    themeBtn.setAttribute(
+        "aria-label",
+        isDark ? "Включить светлую тему" : "Включить тёмную тему"
+    );
+
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+}
+);
+
+// 6 
+const questions = document.querySelectorAll(".faq-question");
+
+console.log("Количество вопросов:", questions.length);
+
+for (const button of questions) {
+    console.log(button.textContent);
+}
+
+
+// 8
+// for (const button of questions) {
+//     button.addEventListener("click", () => {
+//         const faqItem = button.closest(".faq-item");
+//         const answer = faqItem.querySelector(".faq-answer");
+//         faqItem.classList.toggle("active");
+//         answer.hidden = !faqItem.classList.contains("active");
+//     })
+// }
+
+//9
+// for (const button of questions) {
+//     button.addEventListener("click", () => {
+//         const faqItem = button.closest(".faq-item");
+//         const answer = faqItem.querySelector(".faq-answer");
+//         const isOpen = faqItem.classList.contains("active");
+//         for (const item of document.querySelectorAll(".faq-item")) {
+//             item.classList.remove("active");
+//             item.querySelector(".faq-answer").hidden = true;
+//         }
+//         if (!isOpen) {
+//             faqItem.classList.add("active");
+//             answer.hidden = false;
+//         }
+//     });
+// }
+
+//10
+
+for (const button of questions) {
+    button.addEventListener("click", () => {
+
+        const faqItem = button.closest(".faq-item");
+        const answer = faqItem.querySelector(".faq-answer");
+        const icon = button.querySelector("span");
+        const isOpen = faqItem.classList.contains("active");
+        
+        for (const item of document.querySelectorAll(".faq-item")) {
+            
+            item.classList.remove("active");
+            item.querySelector(".faq-answer").hidden = true;
+
+            const itemButton = item.querySelector(".faq-question");
+            
+            itemButton.setAttribute("aria-expanded", "false");
+            itemButton.querySelector("span").textContent = "+";
+        }
+        if (!isOpen) {
+            faqItem.classList.add("active");
+            answer.hidden = false;
+            button.setAttribute("aria-expanded", "true");
+            icon.textContent = "−";
+        }
+    });
+}
+
+//11
+
+const reviews = [
+    {
+        text: "Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!",
+        author: "Алина М.",
+        rating: 5,
+        avatar: "АМ",
+        role: "Учебный отзыв (вымышленный)",
+    },
+    {
+        text: "Видно, что проект постепенно развивается. Хорошая структура и оформление.",
+        author: "Максим К.",
+        rating: 4,
+        avatar: "МК",
+        role: "Учебный отзыв (вымышленный)",
+    },
+    {
+        text: "Интересный учебный проект. Особенно понравилось внимание к деталям.",
+        author: "Елена С.",
+        rating: 5,
+        avatar: "ЕС",
+        role: "Учебный отзыв (вымышленный)",
+    },
+    {
+        text: "Ну если честно говорить ну такое себе, мне не очень понравилось, так на 6-ку из 10 максимум",
+        author: "Ярослав Х.",
+        rating: 3,
+        avatar: "ЯХ",
+        role: "Диванный критик"
+    },
+    {
+        text: "Слабенько 😒, вот мой сайт гораздо круче!",
+        author: "Илья В.",
+        rating: 0,
+        avatar: "??",
+        role: "Expert 😎"
+    },
+    {
+    text: "Зачем писать код если есть Cloude",
+    author: "Максат И.",
+    rating: 2,
+    avatar: "Cloude",
+    role: "Вайб-кодер" 
+    }
+    
+];
+let currentIndex = 0;
+
+console.log(reviews[currentIndex]);
+
+
+//12
+
+function renderSlide() {
+
+    const review = reviews[currentIndex];
+
+    const textEl = document.querySelector("#review-text");
+    const authorEl = document.querySelector("#review-author");
+    const ratingEl = document.querySelector(".review-stars");
+    const counterEl = document.querySelector("#review-counter");
+    const avatarEl = document.querySelector("#review-avatar");
+    const roleEL = document.querySelector("#review-role");
+
+    textEl.textContent = "«" + review.text + "»";
+
+    authorEl.textContent = review.author;
+
+    ratingEl.textContent =
+        "★".repeat(review.rating) +
+        "☆".repeat(5 - review.rating);
+
+    counterEl.textContent =
+        String(currentIndex + 1).padStart(2, "0") +
+        " / " +
+        String(reviews.length).padStart(2, "0");
+
+        avatarEl.textContent = review.avatar;
+        roleEL.textContent = review.role;
+
+}
+
+//13-15
+
+const prevButton = document.querySelector("#prev-review");
+const nextButton = document.querySelector("#next-review");
+
+function nextSlide() {
+
+    
+    if (currentIndex + 1 < reviews.length){  
+    currentIndex = (currentIndex + 1) % reviews.length;
+    renderSlide();
+    } 
+}
+
+function prevSlide() {
+
+     if (currentIndex > 0) {
+        currentIndex--;
+        renderSlide();
+    }
+}
+ 
+
+
+
+
+prevButton.addEventListener("click", prevSlide);
+
+nextButton.addEventListener("click", nextSlide);
+
+renderSlide();
+
+
+
+
+
+
+
+
+
+
+
+// =====================================================
+// ЛАБОРАТОРНАЯ РАБОТА №12
+// МЕТОДЫ МАССИВОВ И ДИНАМИЧЕСКОЕ ПОРТФОЛИО
+// =====================================================
+
+
+// Задание 01. Массив из 12 объектов-проектов.
+
+const projects = [
+    {
+        id: "p01",
+        title: "Creative Studio",
+        description: "Современный лендинг творческой студии с адаптивной сеткой.",
+        category: "landing",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        rating: 5,
+        year: 2026,
+        image: "creative-studio.webp"
+    },
+    {
+        id: "p02",
+        title: "Travel Landing",
+        description: "Страница туристического сервиса с яркими блоками и маршрутами.",
+        category: "landing",
+        technologies: ["HTML", "CSS"],
+        rating: 4,
+        year: 2025,
+        image: "travel-landing.webp"
+    },
+    {
+        id: "p03",
+        title: "Coffee House",
+        description: "Лендинг небольшой кофейни с меню и контактной информацией.",
+        category: "landing",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        rating: 5,
+        year: 2026,
+        image: "coffe-house.jpg"
+    },
+    {
+        id: "p04",
+        title: "Green Energy",
+        description: "Информационная страница об экологичных решениях.",
+        category: "landing",
+        technologies: ["HTML", "CSS"],
+        rating: 3,
+        year: 2024,
+        image: "green-energy.webp"
+    },
+    {
+        id: "p05",
+        title: "Sneaker Shop",
+        description: "Каталог обуви с карточками товаров.",
+        category: "shop",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        rating: 5,
+        year: 2026,
+        image: "sheaker-shop.jpg"
+    },
+    {
+        id: "p06",
+        title: "Book Store",
+        description: "Макет книжного магазина с разделами и подборками книг.",
+        category: "shop",
+        technologies: ["HTML", "CSS"],
+        rating: 4,
+        year: 2025,
+        image: "bookshop.jpg"
+    },
+    {
+        id: "p07",
+        title: "Gadget Market",
+        description: "Магазин техники с карточками устройств.",
+        category: "shop",
+        technologies: ["HTML", "CSS", "React"],
+        rating: 5,
+        year: 2026,
+        image: "gadget-market.jpg"
+    },
+    {
+        id: "p08",
+        title: "Plant Store",
+        description: "Витрина комнатных растений с каталогом товаров.",
+        category: "shop",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        rating: 3,
+        year: 2024,
+        image: "plant-store.jpg"
+    },
+    {
+        id: "p09",
+        title: "Task Manager",
+        description: "Приложение для организации задач.",
+        category: "app",
+        technologies: ["HTML", "CSS", "JavaScript", "React"],
+        rating: 5,
+        year: 2026,
+        image: "task-manager.jpg"
+    },
+    {
+        id: "p10",
+        title: "Weather App",
+        description: "Интерфейс погодного приложения.",
+        category: "app",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        rating: 4,
+        year: 2025,
+        image: "weather-app.jpg"
+    },
+    {
+        id: "p11",
+        title: "Study Planner",
+        description: "Планировщик учебных занятий и личных целей.",
+        category: "app",
+        technologies: ["HTML", "CSS", "React"],
+        rating: 5,
+        year: 2026,
+        image: "study-planner.jpg" 
+    },
+    {
+        id: "p12",
+        title: "Finance Tracker",
+        description: "Учебный интерфейс для учёта расходов и доходов.",
+        category: "app",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        rating: 4,
+        year: 2024,
+        image: "finance-tracker.png"
+    }
+];
+
+console.log("Все проекты:", projects);
+console.log("Количество проектов:", projects.length);
+
+
+// Задание 04. Получаем названия проектов через map().
+
+const projectTitles = projects.map(function(project) {
+    return project.title;
+});
+
+console.log("Названия проектов:", projectTitles);
+
+
+// Задание 05. Ищем проект через find().
+
+const foundProject = projects.find(function(project) {
+    return project.id === "p03";
+});
+
+console.log("Найденный проект:", foundProject);
+
+const missingProject = projects.find(function(project) {
+    return project.id === "p99";
+});
+
+console.log("Несуществующий проект:", missingProject);
+
+if (missingProject !== undefined) {
+    console.log("Название:", missingProject.title);
+} else {
+    console.log("Проект с таким ID не найден.");
+}
+
+
+// Задание 06. Проверяем технологии через some() и includes().
+
+const hasReact = projects.some(function(project) {
+    return project.technologies.includes("React");
+});
+
+const hasVue = projects.some(function(project) {
+    return project.technologies.includes("Vue");
+});
+
+console.log("Есть проект с React:", hasReact);
+console.log("Есть проект с Vue:", hasVue);
+
+
+// Получаем элементы HTML.
+
+const projectsList = document.querySelector("#projects-list");
+const countElement = document.querySelector("#count");
+const emptyState = document.querySelector("#empty-state");
+const showMoreButton = document.querySelector("#show-more");
+
+const categoryButtons = document.querySelectorAll(".category");
+const technologySelect = document.querySelector("#tech");
+const sortSelect = document.querySelector("#sort");
+
+
+// Общее состояние интерфейса.
+
+let category = "all";
+let technology = "all";
+let sortBy = "default";
+let limit = 4;
+
+
+// Задание 07. Создаём одну карточку проекта.
+
+function createProjectCard(project) {
+
+    const article = document.createElement("article");
+    article.classList.add("project-card");
+
+
+
+
+
+////-===================================================================================================
+    const image = document.createElement("img");
+    image.classList.add("project-image");
+    image.src = project.image;
+    image.alt = project.title;
+//=======================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+    const content = document.createElement("div");
+    content.classList.add("project-meta");
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+    description.classList.add("project-description");
+    description.textContent = project.description;
+
+    const technologiesList = document.createElement("div");
+    technologiesList.classList.add("project-technologies");
+
+    project.technologies.forEach(function(technologyName) {
+
+        const tag = document.createElement("span");
+        tag.classList.add("project-tech");
+        tag.textContent = technologyName;
+
+        technologiesList.appendChild(tag);
+    });
+
+    const details = document.createElement("div");
+    details.classList.add("project-details");
+
+    const rating = document.createElement("span");
+    rating.classList.add("project-rating");
+    rating.textContent = "★ " + project.rating + " / 5";
+
+    const year = document.createElement("span");
+    year.textContent = String(project.year);
+
+    details.appendChild(rating);
+    details.appendChild(year);
+
+    content.appendChild(title);
+    content.appendChild(description);
+    content.appendChild(technologiesList);
+    content.appendChild(details);
+
+    article.appendChild(image);
+    article.appendChild(content);
+
+    return article;
+}
+
+
+// Задание 08. Выводим карточки проектов.
+
+function renderProjects(projectsToRender, limit = 4) {
+
+    projectsList.textContent = "";
+
+    const visibleProjects = projectsToRender.slice(0, limit);
+
+    visibleProjects.forEach(function(project) {
+
+        const card = createProjectCard(project);
+
+        projectsList.appendChild(card);
+    });
+}
+
+
+// Задание 09. Фильтрация по категории.
+
+function filterProjects(projectsToFilter, category = "all") {
+
+    if (category === "all") {
+        return projectsToFilter;
+    }
+
+    return projectsToFilter.filter(function(project) {
+        return project.category === category;
+    });
+}
+
+
+// Задание 10. Фильтрация по технологии.
+
+function filterByTechnology(projectsToFilter, technology = "all") {
+
+    if (technology === "all") {
+        return projectsToFilter;
+    }
+
+    return projectsToFilter.filter(function(project) {
+        return project.technologies.includes(technology);
+    });
+}
+
+
+// Задание 11. Сортировка проектов.
+
+function sortProjects(projectsToSort, sortBy = "default") {
+
+    const sortedProjects = [...projectsToSort];
+
+    if (sortBy === "title-asc") {
+
+        sortedProjects.sort(function(a, b) {
+            return a.title.localeCompare(b.title);
+        });
+
+    } else if (sortBy === "title-desc") {
+
+        sortedProjects.sort(function(a, b) {
+            return b.title.localeCompare(a.title);
+        });
+
+    } else if (sortBy === "rating") {
+
+        sortedProjects.sort(function(a, b) {
+            return b.rating - a.rating;
+        });
+
+    } else if (sortBy === "year") {
+
+        sortedProjects.sort(function(a, b) {
+            return b.year - a.year;
+        });
+
+    } else if (sortBy === "year") {
+
+        sortedProjects.sort(function(b, a) {
+            return a.year - b.year;
+        });
+    }
+
+    return sortedProjects;
+}
+
+
+// Задание 12. Обновляем счётчик.
+
+function updateCounter(count) {
+
+    const displayedCount = Math.min(count, limit);
+
+    countElement.textContent =
+        "Найдено: " + count + " из " + projects.length +
+        " · Показано: " + displayedCount;
+}
+
+
+// Задание 13. Показываем ещё четыре проекта.
+
+function showMore() {
+
+    limit += 4;
+
+    updateProjects();
+}
+
+
+// Задание 14. Сообщение, если проекты не найдены.
+
+function updateEmptyState(filteredProjects) {
+
+    const noProjects = filteredProjects.length === 0;
+
+    emptyState.classList.toggle("is-empty", noProjects);
+
+    emptyState.hidden = !noProjects;
+
+    showMoreButton.hidden = limit >= filteredProjects.length;
+}
+
+
+// Задание 15. Единое обновление проектов.
+
+function updateProjects() {
+
+    let filteredProjects = filterProjects(projects, category);
+
+    filteredProjects = filterByTechnology(
+        filteredProjects,
+        technology
+    );
+
+    filteredProjects = sortProjects(
+        filteredProjects,
+        sortBy
+    );
+
+    renderProjects(filteredProjects, limit);
+
+    updateCounter(filteredProjects.length);
+
+    updateEmptyState(filteredProjects);
+}
+
+
+// Нажатия на кнопки категорий.
+
+categoryButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        category = button.dataset.category;
+
+        limit = 4;
+
+        categoryButtons.forEach(function(categoryButton) {
+
+            categoryButton.classList.toggle(
+                "is-selected",
+                categoryButton.dataset.category === category
+            );
+        });
+
+        updateProjects();
+    });
+});
+
+
+// Изменение технологии.
+
+technologySelect.addEventListener("change", function() {
+
+    technology = technologySelect.value;
+
+    limit = 4;
+
+    updateProjects();
+});
+
+
+// Изменение сортировки.
+
+sortSelect.addEventListener("change", function() {
+
+    sortBy = sortSelect.value;
+
+    limit = 4;
+
+    updateProjects();
+});
+
+
+// Кнопка «Показать ещё».
+
+showMoreButton.addEventListener("click", showMore);
+
+
+// Обновляем проекты при загрузке страницы.
+
+updateProjects();
+
+
+// Обновляем статистику.
+
+developer.projectCount = projects.length;
+
+document.querySelector("#stat-projects").textContent =
+    projects.length;
+
+console.log("Лабораторная работа №12 завершена");
