@@ -1493,18 +1493,28 @@ phoneInput.addEventListener("input", function() {
 // Задание 11. Маска номера телефона
 
 phoneInput.addEventListener("input", function() {
-    let digits = phoneInput.value.replace(/\D/g, "");
+    let value = phoneInput.value;
+    if (value === "" || value === "+") {
+    phoneInput.value = value;
+    return;
+}
+    let digits = value.replace(/\D/g, "");
 
-    if (phoneInput.value.trim().startsWith("+996")) {
+    let countryCode = "";
+
+    if (value.startsWith("+")) {
+        countryCode = "+" + digits.slice(0, 3);
         digits = digits.slice(3);
+    } else {
+        countryCode = "+996";
     }
 
     digits = digits.slice(0, 9);
 
-    let result = "";
+    let result = countryCode;
 
     if (digits.length > 0) {
-        result = `+996 (${digits.slice(0, 3)}`;
+        result += ` (${digits.slice(0, 3)}`;
     }
 
     if (digits.length > 3) {
@@ -1517,7 +1527,6 @@ phoneInput.addEventListener("input", function() {
 
     phoneInput.value = result;
 });
-
 // Задание 12. Проверка услуги
 
 function validateService(service) {
