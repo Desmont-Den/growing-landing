@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Проверка LocalStorage</title>
+</head>
+<body>
+    <h1>Проверка LocalStorage</h1>
+
+    <script>
+        // 1. Сохраняем данные
+        localStorage.setItem("demo", "42");
+        localStorage.setItem("name", "Denis");
+
+        // 2. Получаем данные
+        console.log("Значение demo:", localStorage.getItem("demo"));
+        console.log("Значение name:", localStorage.getItem("name"));
+
+        // 3. Получаем ключ по номеру
+        console.log("Первый ключ:", localStorage.key(0));
+
+        // 4. Получаем количество записей
+        console.log("Количество записей:", localStorage.length);
+
+        // 5. Удаляем один ключ
+        localStorage.removeItem("demo");
+
+        // 6. Проверяем удаление
+        console.log("После удаления:", localStorage.getItem("demo"));
+
+        // 7. Проверяем отсутствие ключа
+        console.log("Несуществующий ключ:", localStorage.getItem("unknown"));
+
+        // 8. Удаляем все записи тестового хранилища
+        localStorage.clear();
+
+        console.log("После очистки:", localStorage.length);
+    </script>
+</body>
+</html>

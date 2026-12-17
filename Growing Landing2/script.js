@@ -473,30 +473,65 @@ renderServices(developer.services);
 
 // task 2 Находим кнопку темы
 
+// const themeBtn = document.querySelector("#theme-toggle");
+// console.log(themeBtn);
+
+
+// //task 3-5 Реакция на click
+
+// themeBtn.addEventListener( "click", (event) => {
+//     console.log(event.type);
+//     console.log(event.target);
+
+//         document.body.classList.toggle("dark");
+
+//          const isDark = document.body.classList.contains("dark");
+
+//     themeBtn.textContent = isDark ? "☀️" : "🌙";
+
+//     themeBtn.setAttribute(
+//         "aria-label",
+//         isDark ? "Включить светлую тему" : "Включить тёмную тему"
+//     );
+
+//     themeBtn.setAttribute("aria-pressed", String(isDark));
+// }
+// );
+
+// лаба 14
+
+// Задание 03. Сохранение темы
+
+// Находим кнопку переключения темы
 const themeBtn = document.querySelector("#theme-toggle");
-console.log(themeBtn);
 
+// Функция применения темы
+function applyTheme(dark) {
+    document.body.classList.toggle("dark", dark);
 
-//task 3-5 Реакция на click
-
-themeBtn.addEventListener( "click", (event) => {
-    console.log(event.type);
-    console.log(event.target);
-
-        document.body.classList.toggle("dark");
-
-         const isDark = document.body.classList.contains("dark");
-
-    themeBtn.textContent = isDark ? "☀️" : "🌙";
+    themeBtn.textContent = dark ? "☀️" : "🌙";
 
     themeBtn.setAttribute(
         "aria-label",
-        isDark ? "Включить светлую тему" : "Включить тёмную тему"
+        dark ? "Включить светлую тему" : "Включить тёмную тему"
     );
 
-    themeBtn.setAttribute("aria-pressed", String(isDark));
+    themeBtn.setAttribute("aria-pressed", String(dark));
 }
-);
+
+// Восстанавливаем сохранённую тему при загрузке
+applyTheme(localStorage.getItem("theme") === "dark");
+
+// Обработчик нажатия на кнопку
+themeBtn.addEventListener("click", () => {
+
+    const dark = !document.body.classList.contains("dark");
+
+    applyTheme(dark);
+
+    localStorage.setItem("theme", dark ? "dark" : "light");
+});
+
 
 // 6 
 const questions = document.querySelectorAll(".faq-question");
@@ -652,21 +687,30 @@ function renderSlide() {
 const prevButton = document.querySelector("#prev-review");
 const nextButton = document.querySelector("#next-review");
 
+// function nextSlide() {
+
+//     if (currentIndex + 1 < reviews.length){  
+//         currentIndex = (currentIndex + 1) % reviews.length;
+//         renderSlide();
+//     } 
+// }
 function nextSlide() {
 
-    
-    if (currentIndex + 1 < reviews.length){  
+
     currentIndex = (currentIndex + 1) % reviews.length;
     renderSlide();
-    } 
+
 }
+// function prevSlide() {
 
+//     if (currentIndex > 0) {
+//         currentIndex--;
+//         renderSlide();
+//     }
+// }
 function prevSlide() {
-
-     if (currentIndex > 0) {
-        currentIndex--;
-        renderSlide();
-    }
+    currentIndex = (currentIndex - 1 + reviews.length) % reviews.length;
+    renderSlide();
 }
  
 
@@ -679,6 +723,50 @@ nextButton.addEventListener("click", nextSlide);
 
 renderSlide();
 
+// лаба 14
+
+// Задание 09. Автоматическое переключение отзывов.
+
+// setInterval(function() {
+//     nextSlide();
+// }, 2000);
+
+
+// лаба 14 
+// Задание 10. Управление таймером слайдера.
+
+const slider = document.querySelector("#reviews");
+
+// Храним ID таймера.
+let intervalId = null;
+
+// Запускаем автоматическое переключение.
+function startSlider() {
+
+    // Если таймер уже работает, ничего не делаем.
+    if (intervalId !== null) {
+        return;
+    }
+
+    intervalId = setInterval(nextSlide, 2000);
+}
+
+// Останавливаем автоматическое переключение.
+function stopSlider() {
+
+    clearInterval(intervalId);
+
+    intervalId = null;
+}
+
+// Остановка при наведении курсора.
+slider.addEventListener("mouseenter", stopSlider);
+
+// Возобновление, когда курсор уходит.
+slider.addEventListener("mouseleave", startSlider);
+
+// Первый запуск таймера.
+startSlider();
 
 
 
@@ -820,8 +908,26 @@ const projects = [
     }
 ];
 
+
 console.log("Все проекты:", projects);
 console.log("Количество проектов:", projects.length);
+
+//// лаба 14 
+
+// Задание 01. Работа с JSON
+
+// Преобразуем массив projects в JSON-строку
+const jsonProjects = JSON.stringify(projects);
+
+// Восстанавливаем массив из JSON-строки
+const restored = JSON.parse(jsonProjects);
+
+// Сравниваем типы и количество элементов
+console.log("Исходный тип:", typeof projects);
+console.log("Тип JSON:", typeof jsonProjects);
+console.log("Восстановленный массив:", restored);
+console.log("Количество проектов:", restored.length);
+
 
 
 // Задание 04. Получаем названия проектов через map().
@@ -886,6 +992,41 @@ let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
+// лаба 14 
+// задание 8
+let showFavorites = false;
+// лаба 14
+
+// Задание 04. Сохранение фильтров.
+
+function saveFilters() {
+    localStorage.setItem("filters", JSON.stringify({
+        category,
+        technology,
+        sortBy
+    }));
+}
+
+// Получаем сохранённые настройки.
+const saved = JSON.parse(localStorage.getItem("filters") ?? "{}");
+
+// Восстанавливаем значения переменных.
+category = saved.category ?? category;
+technology = saved.technology ?? technology;
+sortBy = saved.sortBy ?? sortBy;
+
+// Восстанавливаем выбранную категорию.
+categoryButtons.forEach(function(button) {
+    button.classList.toggle(
+        "is-selected",
+        button.dataset.category === category
+    );
+});
+
+
+// Восстанавливаем значения списков.
+technologySelect.value = technology;
+sortSelect.value = sortBy;
 
 
 
@@ -909,6 +1050,15 @@ const clearSearchButton = document.querySelector("#clear-search");
 
 
 // Задание 07. Создаём одну карточку проекта.
+
+/// лаба 14 
+
+// Задание 07. Избранные проекты.
+
+// Загружаем сохранённые ID проектов.
+let favorites = JSON.parse(
+    localStorage.getItem("favorites") ?? "[]"
+);
 
 function createProjectCard(project) {
 
@@ -944,6 +1094,52 @@ function createProjectCard(project) {
     const title = document.createElement("h3");
     title.textContent = project.title;
 
+    // лаба 14 
+    // задание 7
+
+    // Кнопка избранного.
+const favoriteButton = document.createElement("button");
+
+favoriteButton.type = "button";
+favoriteButton.classList.add("favorite-button");
+
+const isFavorite = favorites.includes(project.id);
+
+favoriteButton.textContent = isFavorite ? "♥" : "♡";
+
+favoriteButton.classList.toggle("is-favorite", isFavorite);
+
+favoriteButton.setAttribute(
+    "aria-label",
+    isFavorite ? "Убрать из избранного" : "Добавить в избранное"
+);
+
+// Нажатие на кнопку.
+favoriteButton.addEventListener("click", function() {
+
+    if (favorites.includes(project.id)) {
+
+        favorites = favorites.filter(function(id) {
+            return id !== project.id;
+        });
+
+    } else {
+
+        favorites.push(project.id);
+
+    }
+
+    // Сохраняем избранное.
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+
+    // Обновляем карточки.
+    updateProjects();
+});
+
+///
+///
+///
+
     const description = document.createElement("p");
     description.classList.add("project-description");
     description.textContent = project.description;
@@ -975,6 +1171,9 @@ function createProjectCard(project) {
 
     content.appendChild(title);
     content.appendChild(description);
+    // задание 7
+    content.appendChild(favoriteButton);
+    //
     content.appendChild(technologiesList);
     content.appendChild(details);
 
@@ -1139,6 +1338,18 @@ function updateProjects() {
 
     let filteredProjects = searchProjects(projects, query);
 
+    // лаба 14 
+    // задание 8
+    // Фильтр избранных проектов.
+    if (showFavorites) {
+    filteredProjects = filteredProjects.filter(function(project) {
+        return favorites.includes(project.id);
+    });
+    }
+
+
+///
+
     filteredProjects = filterProjects(filteredProjects, category);
 
     filteredProjects = filterByTechnology(
@@ -1177,6 +1388,7 @@ categoryButtons.forEach(function(button) {
             );
         });
 
+        saveFilters();
         updateProjects();
     });
 });
@@ -1190,7 +1402,9 @@ technologySelect.addEventListener("change", function() {
 
     limit = 4;
 
-    updateProjects();
+    saveFilters();
+
+    updateProjects();    
 });
 
 
@@ -1202,6 +1416,7 @@ sortSelect.addEventListener("change", function() {
 
     limit = 4;
 
+    saveFilters();
     updateProjects();
 });
 
@@ -1214,6 +1429,22 @@ showMoreButton.addEventListener("click", showMore);
 // Обновляем проекты при загрузке страницы.
 
 updateProjects();
+// лаба 14
+    // Задание 08. Фильтр избранного.
+
+const favoritesFilter = document.querySelector("#favorites-filter");
+
+favoritesFilter.addEventListener("click", function() {
+
+    showFavorites = !showFavorites;
+
+    favoritesFilter.classList.toggle("is-selected", showFavorites);
+
+    limit = 4;
+
+    updateProjects();
+});
+
 
 
 // Обновляем статистику.
@@ -1232,9 +1463,58 @@ searchInput.addEventListener("input", function() {
 
     limit = 4;
 
-    updateProjects();
+    // updateProjects();
+    delayedUpdate();
 });
 
+// лаба 14
+
+// Задание 11. Функция debounce.
+
+function debounce(fn, delay = 300) {
+
+    let timerId;
+
+    return (...args) => {
+
+        clearTimeout(timerId);
+
+        timerId = setTimeout(() => {
+            
+            fn(...args)
+        }, delay);
+
+    };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);
+
+//////////
+
+
+
+// лаба 14 
+
+// Задание 12. Создание Promise.
+
+function sendForm(success = true) {
+
+    return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+
+            if (success) {
+                resolve("Заявка принята!");
+            } else {
+                reject(new Error("Ошибка отправки"));
+            }
+
+        }, 2000);
+
+    });
+}
+
+    ///
 
 clearSearchButton.addEventListener("click", function() {
 
@@ -1251,11 +1531,21 @@ clearSearchButton.addEventListener("click", function() {
 
 const messageInput = document.querySelector("#contact-message");
 const messageCount = document.querySelector("#message-count");
-const messageCounter = document.querySelector("#message-counter");
+
+
+// лаба 14
+
+function updateMessageCounter() {
+    messageCount.textContent = messageInput.value.length;
+}
 
 messageInput.addEventListener("input", function() {
-    messageCount.textContent = messageInput.value.length;
+    updateMessageCounter();
 });
+
+// messageInput.addEventListener("input", function() {
+//     messageCount.textContent = messageInput.value.length;
+// });
 
 // 12 ////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////
@@ -1284,131 +1574,381 @@ messageInput.addEventListener("input", function() {
 // Задание 07. Получение данных формы
 const contactForm = document.querySelector("#contact-form");
 
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+// лаба 14 
+// задание 14 
 
-    // Проверка имени
+// Элементы состояния формы.
+const status = document.querySelector("#form-status");
+const spinner = status.querySelector(".spinner");
+const statusText = document.querySelector("#status-text");
+const sendBtn = document.querySelector("#send-btn");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// лаба 14 
+// задание 13 
+
+// Флаг, который запрещает повторную отправку.
+
+// Очистка ошибок и стилей полей.
+function clearValidation() {
+    const inputs = [
+        nameInput,
+        emailInput,
+        phoneInput,
+        serviceInput,
+        messageInput,
+        consentInput
+    ];
+
+    inputs.forEach(function(input) {
+        input.classList.remove("valid", "invalid");
+        input.setAttribute("aria-invalid", "false");
+    });
+
+    const errors = [
+        nameError,
+        emailError,
+        phoneError,
+        serviceError,
+        messageError,
+        consentError
+    ];
+
+    errors.forEach(function(error) {
+        error.textContent = "";
+    });
+}
+
+// лаба 14 
+// задание 14
+
+// Изменение состояния формы.
+function setState(type, message = "") {
+
+    status.classList.remove("loading", "success", "error");
+
+    status.classList.add(type);
+
+    status.hidden = false;
+
+    spinner.hidden = type !== "loading";
+
+    statusText.textContent = message;
+
+    sendBtn.disabled = type === "loading";
+}
+
+// Запрещаем повторную отправку формы.
+
+let sending = false;
+
+contactForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+    console.log("Нажатие кнопки отправки");
+
+    if (sending) {
+        return;
+    }
+
+    // лаба 14 
+    // задание 14
+
+        // Скрываем результат предыдущей отправки.
+    status.hidden = true;
+    status.classList.remove("loading", "success", "error");
+
+
+
+
+
+
+    // Проверка имени.
     const isNameValid = validateName(nameInput.value);
 
     if (!isNameValid) {
         showResult(nameInput, nameError, "Введите корректное имя.");
-//        return;
+    } else {
+        showResult(nameInput, nameError, "");
     }
 
-    // Проверка Email
+    // Проверка Email.
     const isEmailValid = validateEmail(emailInput.value);
 
     if (!isEmailValid) {
         showResult(emailInput, emailError, "Введите корректный Email.");
-//        return;
     } else {
         showResult(emailInput, emailError, "");
     }
 
-    // Проверка телефона
+    // Проверка телефона.
     const isPhoneValid = validatePhone(phoneInput.value);
 
     if (!isPhoneValid) {
         showResult(phoneInput, phoneError, "Введите корректный номер телефона.");
-//       return;
     } else {
         showResult(phoneInput, phoneError, "");
     }
 
-// 13  13   13 ////////////////////////////////////////////
-//////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////
-// Проверка услуги
-const isServiceValid = validateService(serviceInput.value);
+    // Проверка услуги.
+    const isServiceValid = validateService(serviceInput.value);
 
-if (!isServiceValid) {
-    showResult(serviceInput, serviceError, "Выберите услугу.");
-} else {
-    showResult(serviceInput, serviceError, "");
+    if (!isServiceValid) {
+        showResult(serviceInput, serviceError, "Выберите услугу.");
+    } else {
+        showResult(serviceInput, serviceError, "");
+    }
+
+    // Проверка сообщения.
+    const isMessageValid = validateMessage(messageInput.value);
+
+    if (!isMessageValid) {
+        showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
+    } else {
+        showResult(messageInput, messageError, "");
+    }
+
+    // Проверка согласия.
+    const isConsentValid = validateConsent(consentInput);
+
+    if (!isConsentValid) {
+        showResult(consentInput, consentError, "Необходимо дать согласие.");
+    } else {
+        showResult(consentInput, consentError, "");
+    }
+
+    // Проверяем все шесть условий.
+    const isFormValid =
+        isNameValid &&
+        isEmailValid &&
+        isPhoneValid &&
+        isServiceValid &&
+        isMessageValid &&
+        isConsentValid;
+
+    if (!isFormValid) {
+        return;
+    }
+
+    // // Получаем данные формы до отправки.
+    // const formData = new FormData(contactForm);
+    // const formDataObject = Object.fromEntries(formData);
+
+    // console.log(formDataObject);
+
+    // sending = true;
+
+    // try {
+    //     const result = await sendForm(true);
+    //     console.log(result);
+
+    //     // Очищаем форму после успешной отправки.
+    //     contactForm.reset();
+    //     clearValidation();
+    //     updateMessageCounter();
+    //     localStorage.removeItem("draft");
+
+    // } catch (error) {
+    //     console.log(error.message);
+
+    // } finally {
+    //     sending = false;
+    // }
+
+    sending = true;
+
+setState("loading", "Отправляем...");
+
+try {
+    const result = await sendForm(false);
+
+    // Очищаем форму после успешной отправки.
+    contactForm.reset();
+    clearValidation();
+    updateMessageCounter();
+    localStorage.removeItem("draft");
+
+    setState("success", result);
+
+} catch (error) {
+
+    setState("error", error.message);
+
+} finally {
+
+    sending = false;
+    sendBtn.disabled = false;
 }
+});
 
-// Проверка сообщения
-const isMessageValid = validateMessage(messageInput.value);
 
-if (!isMessageValid) {
-    showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
-} else {
-    showResult(messageInput, messageError, "");
-}
 
-// Проверка согласия
-const isConsentValid = validateConsent(consentInput);
 
-if (!isConsentValid) {
-    showResult(consentInput, consentError, "Необходимо дать согласие.");
-} else {
-    showResult(consentInput, consentError, "");
-}
 
-// Если хотя бы одна проверка не пройдена, останавливаем отправку
-// if (!isServiceValid || !isMessageValid || !isConsentValid) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// contactForm.addEventListener("submit", function(event) {
+//     event.preventDefault();
+
+//     // Проверка имени
+//     const isNameValid = validateName(nameInput.value);
+
+//     if (!isNameValid) {
+//         showResult(nameInput, nameError, "Введите корректное имя.");
+// //        return;
+//     }
+
+//     // Проверка Email
+//     const isEmailValid = validateEmail(emailInput.value);
+
+//     if (!isEmailValid) {
+//         showResult(emailInput, emailError, "Введите корректный Email.");
+// //        return;
+//     } else {
+//         showResult(emailInput, emailError, "");
+//     }
+
+//     // Проверка телефона
+//     const isPhoneValid = validatePhone(phoneInput.value);
+
+//     if (!isPhoneValid) {
+//         showResult(phoneInput, phoneError, "Введите корректный номер телефона.");
+// //       return;
+//     } else {
+//         showResult(phoneInput, phoneError, "");
+//     }
+
+// // 13  13   13 ////////////////////////////////////////////
+// //////////////////////////////////////////////////////////
+// ///////////////////////////////////////////////////////
+// // Проверка услуги
+// const isServiceValid = validateService(serviceInput.value);
+
+// if (!isServiceValid) {
+//     showResult(serviceInput, serviceError, "Выберите услугу.");
+// } else {
+//     showResult(serviceInput, serviceError, "");
+// }
+
+// // Проверка сообщения
+// const isMessageValid = validateMessage(messageInput.value);
+
+// if (!isMessageValid) {
+//     showResult(messageInput, messageError, "Сообщение должно содержать от 10 до 500 символов.");
+// } else {
+//     showResult(messageInput, messageError, "");
+// }
+
+// // Проверка согласия
+// const isConsentValid = validateConsent(consentInput);
+
+// if (!isConsentValid) {
+//     showResult(consentInput, consentError, "Необходимо дать согласие.");
+// } else {
+//     showResult(consentInput, consentError, "");
+// }
+
+// // Если хотя бы одна проверка не пройдена, останавливаем отправку
+// // if (!isServiceValid || !isMessageValid || !isConsentValid) {
+// //     return;
+// // }
+// // 13 задание 
+// const isFormValid =
+//     isNameValid &&
+//     isEmailValid &&
+//     isPhoneValid &&
+//     isServiceValid &&
+//     isMessageValid &&
+//     isConsentValid;
+
+// if (!isFormValid) {
 //     return;
 // }
-// 13 задание 
-const isFormValid =
-    isNameValid &&
-    isEmailValid &&
-    isPhoneValid &&
-    isServiceValid &&
-    isMessageValid &&
-    isConsentValid;
 
-if (!isFormValid) {
-    return;
-}
+// // Получение данных формы
+// const formData = new FormData(contactForm);
+// const formDataObject = Object.fromEntries(formData);
 
-    // Получение данных формы
+// console.log(formDataObject);
 
-// Получение данных формы
-const formData = new FormData(contactForm);
-const formDataObject = Object.fromEntries(formData);
+// // Сообщение об успешной отправке
+// alert("Спасибо! Ваша заявка успешно отправлена.");
 
-console.log(formDataObject);
+// // Очистка формы
+// contactForm.reset();
 
-// Сообщение об успешной отправке
-alert("Спасибо! Ваша заявка успешно отправлена.");
+// // лаба 14 задание 5 
+// localStorage.removeItem("draft");
+// updateMessageCounter();
 
-// Очистка формы
-contactForm.reset();
+// // Очистка ошибок и стилей
+// const inputs = [
+//     nameInput,
+//     emailInput,
+//     phoneInput,
+//     serviceInput,
+//     messageInput,
+//     consentInput
+// ];
 
-// Очистка ошибок и стилей
-const inputs = [
-    nameInput,
-    emailInput,
-    phoneInput,
-    serviceInput,
-    messageInput,
-    consentInput
-];
+// inputs.forEach(function(input) {
+//     input.classList.remove("valid", "invalid");
+//     input.setAttribute("aria-invalid", "false");
+// });
 
-inputs.forEach(function(input) {
-    input.classList.remove("valid", "invalid");
-    input.setAttribute("aria-invalid", "false");
-});
+// // Очистка текстов ошибок
+// const errors = [
+//     nameError,
+//     emailError,
+//     phoneError,
+//     serviceError,
+//     messageError,
+//     consentError
+// ];
 
-// Очистка текстов ошибок
-const errors = [
-    nameError,
-    emailError,
-    phoneError,
-    serviceError,
-    messageError,
-    consentError
-];
+// errors.forEach(function(error) {
+//     error.textContent = "";
+// });
 
-errors.forEach(function(error) {
-    error.textContent = "";
-});
+// // Обнуление счётчика
+// //  messageCounter.textContent = "0 / 500";
 
-// Обнуление счётчика
- messageCounter.textContent = "0 / 500";
-
-});
+// updateMessageCounter();
+// });
 
 // Задание 08. Проверка имени
 
@@ -1527,6 +2067,7 @@ phoneInput.addEventListener("input", function() {
 
     phoneInput.value = result;
 });
+
 // Задание 12. Проверка услуги
 
 function validateService(service) {
@@ -1586,3 +2127,36 @@ serviceButtons.forEach(function(button) {
     });
 
 });
+
+
+////////////////.............
+/////////////////////////////////////
+/////////////////////////////////////
+
+
+/////      LaBA14
+
+// Задание 05. Сохранение черновика
+
+// const messageInput = document.querySelector("#contact-message");
+// const messageCounter = document.querySelector("#message-count");
+
+// Восстанавливаем сохранённый текст.
+messageInput.value = localStorage.getItem("draft") ?? "";
+
+// Обновляем счётчик.
+updateMessageCounter();
+
+// Сохраняем текст при каждом вводе.
+messageInput.addEventListener("input", function() {
+    localStorage.setItem("draft", messageInput.value);
+});
+
+
+// Задание 06. SessionStorage
+
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+
+sessionStorage.setItem("visits", String(visits));
+
+document.querySelector("#session-visits").textContent = visits;
