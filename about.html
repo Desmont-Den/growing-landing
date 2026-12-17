@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="about.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="main.html">
+            <span class="logo1">Growing</span>
+            <span class="logo2">Landing</span>
+        </a>
+
+        <nav class="nav">
+            <a class="naviki" href="main.html">Главная</a>
+            <a class="naviki" href="#statistics">Проекты</a>
+            <a class="naviki active" href="about.html">Обо мне</a>
+            <a class="naviki" href="#summary">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="hero panel">
+            <div class="hero-copy">
+        
+                <h1>Привет, я <span id="name">Загрузка...</span></h1>
+                <p class="profession" id="profession"></p>
+
+                <div class="profile-tags">
+                    <span class="tag">
+                        Город: <span id="city"></span>
+                    </span>
+                    <span class="tag">
+                        Возраст: <span id="age"></span> лет
+                    </span>
+                    <span class="tag" id="student"></span>
+                    <span class="tag" id="teacher"></span>
+                </div>
+
+                <p class="profile-description" id="description"></p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#summary">
+                        Общая сводка
+                    </a>
+                    <a class="button button-light" href="#statistics">
+                        Моя статистика
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrap">
+                <div class="image-decoration"></div>
+                <img class="hero-image" src="image.png"
+                     alt="Изображение разработчика">
+                <div class="image-caption">
+                    <span class="status-dot"></span>
+                    Учусь и развиваюсь в IT
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="statistics">
+            <div class="section-heading">
+                <div>
+                    <h2>Моя статистика</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card blue">
+                    <div class="stat-icon">▱</div>
+                    <strong id="total-projects">0</strong>
+                    <h3>Всего проектов</h3>
+                    <p>Завершённые и новые</p>
+                </article>
+
+                <article class="stat-card green">
+                    <div class="stat-icon">✓</div>
+                    <strong id="projects">0</strong>
+                    <h3>Завершено</h3>
+                    <p>Готовые проекты</p>
+                </article>
+
+                <article class="stat-card purple">
+                    <div class="stat-icon">▥</div>
+                    <strong id="average">0</strong>
+                    <h3>В среднем за месяц</h3>
+                    <p>Проектов за период</p>
+                </article>
+
+                <article class="stat-card yellow">
+                    <div class="stat-icon">▦</div>
+                    <strong id="months">0</strong>
+                    <h3>Месяцев обучения</h3>
+                    <p>Продолжаю развиваться</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ПРОФИЛЬ</p>
+                    <h2>Информация обо мне</h2>
+                </div>
+            </div>
+
+            <div class="details-card">
+                <div class="detail-row">
+                    <span>Имя</span>
+                    <strong id="detail-name"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Профессия</span>
+                    <strong id="detail-profession"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Город</span>
+                    <strong id="detail-city"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Возраст</span>
+                    <strong id="detail-age"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Студент</span>
+                    <strong id="detail-student"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Учитель</span>
+                    <strong id="detail-teacher"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Название проекта</span>
+                    <strong id="project-name"></strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block task-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Статус, доступ и категория проекта</h2>
+                </div>
+            </div>
+
+            <div class="task-grid">
+                <article class="task-card">
+                    <div class="card-heading">
+                        <span class="card-icon blue-icon">▥</span>
+                        <div>
+                            <h3>Статус разработчика</h3>
+                            <p>Уровень по количеству проектов</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Количество проектов</span>
+                        <strong id="status-project-count"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Месяцев обучения</span>
+                        <strong id="status-months"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Возрастная категория</span>
+                        <strong id="age-status"></strong>
+                    </div>
+
+                    <div class="highlight-value">
+                        <span>Текущий уровень</span>
+                        <strong id="developer-status"></strong>
+                    </div>
+                </article>
+
+                <article class="task-card access-card">
+                    <div class="card-heading">
+                        <span class="card-icon green-icon">♙</span>
+                        <div>
+                            <h3>Доступ и стоимость</h3>
+                            <p>Проверка условий доступа</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Ваш статус</span>
+                        <strong id="access-role"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Доступ к услуге</span>
+                        <strong id="access-status"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Базовая стоимость</span>
+                        <strong id="base-price"></strong>
+                    </div>
+
+                    <div class="price-result">
+                        <span>Итоговая стоимость</span>
+                        <strong id="final-price"></strong>
+                        <small id="discount-info"></small>
+                    </div>
+                </article>
+
+                <article class="task-card">
+                    <div class="card-heading">
+                        <span class="card-icon purple-icon">▣</span>
+                        <div>
+                            <h3>Категория проекта</h3>
+                            <p>Выберите тип проекта</p>
+                        </div>
+                    </div>
+
+                    <label for="project-category">
+                        Категория проекта
+                    </label>
+
+                    <select id="project-category">
+                        <option value="web" selected>Веб-сайт</option>
+                        <option value="mobile">Мобильное приложение</option>
+                        <option value="game">Игра</option>
+                        <option value="other">Другая категория</option>
+                    </select>
+
+                    <div class="category-result">
+                        <span class="category-mark">✦</span>
+                        <div>
+                            <strong id="category-result"></strong>
+                            <p id="category-description"></p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="task-card">
+                    <div class="card-heading">
+                        <span class="card-icon yellow-icon">✓</span>
+                        <div>
+                            <h3>Состояние проекта</h3>
+                            <p>Текущий статус выполнения</p>
+                        </div>
+                    </div>
+
+                    <div class="completion-state">
+                        <span class="status-dot"></span>
+                        <strong id="completion-status"></strong>
+                    </div>
+
+                    <p class="muted">
+                        Состояние проекта задаётся переменной isCompleted
+                        в JavaScript.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block" id="summary">
+            <div class="section-heading">
+                <div>
+                    <h2>Общая сводка разработчика</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <div class="summary-avatar">
+                        <img src="image.png" alt="Изображение разработчика">
+                    </div>
+
+                    <div class="summary-intro">
+                        <span class="summary-label">ПРОФИЛЬ РАЗРАБОТЧИКА</span>
+                        <h3 id="summary-name"></h3>
+                        <p id="summary-profession"></p>
+
+                        <div class="summary-pills">
+                            <span class="tag" id="summary-city"></span>
+                            <span class="tag" id="summary-age"></span>
+                            <span class="tag" id="summary-role"></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-level">
+                        <span>Уровень разработчика</span>
+                        <strong id="summary-developer-status"></strong>
+                    </div>
+                </div>
+
+                <div class="summary-columns">
+                    <div class="summary-group">
+                        <h3>Личные данные и обучение</h3>
+
+                        <div class="detail-row">
+                            <span>Имя</span>
+                            <strong id="summary-detail-name"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Профессия</span>
+                            <strong id="summary-detail-profession"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Город</span>
+                            <strong id="summary-detail-city"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Возраст</span>
+                            <strong id="summary-detail-age"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Студент</span>
+                            <strong id="summary-student"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Учитель</span>
+                            <strong id="summary-teacher"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Возрастная категория</span>
+                            <strong id="summary-age-status"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Описание</span>
+                            <strong id="summary-description"></strong>
+                        </div>
+                    </div>
+
+                    <div class="summary-group">
+                        <h3>Статистика и проект</h3>
+
+                        <div class="detail-row">
+                            <span>Всего проектов</span>
+                            <strong id="summary-total-projects"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Завершено проектов</span>
+                            <strong id="summary-projects"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Среднее за месяц</span>
+                            <strong id="summary-average"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Месяцев обучения</span>
+                            <strong id="summary-months"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Название проекта</span>
+                            <strong id="summary-project-name"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Категория</span>
+                            <strong id="summary-category"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Описание категории</span>
+                            <strong id="summary-category-description"></strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Состояние проекта</span>
+                            <strong id="summary-completion"></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-finance">
+                    <div>
+                        <span>Доступ</span>
+                        <strong id="summary-access"></strong>
+                    </div>
+                    <div>
+                        <span>Базовая стоимость</span>
+                        <strong id="summary-base-price"></strong>
+                    </div>
+                    <div>
+                        <span>Скидка</span>
+                        <strong id="summary-discount"></strong>
+                    </div>
+                    <div class="final-total">
+                        <span>Итоговая стоимость</span>
+                        <strong id="summary-final-price"></strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <a class="back-button" href="main.html">← На главную</a>
+
+        </footer>
+    </main>
+</body>
+</html>
