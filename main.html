@@ -10,7 +10,7 @@
     <title>Growing Landing — портфолио</title>
 
     <link rel="stylesheet" href="main.css">
-    <script src="script.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
@@ -37,6 +37,7 @@
             <a href="#services">Услуги</a>
             <a href="#projects">Проекты</a>
             <a href="#contact">Контакты</a>
+            <a href="#blog">Blog</a>
         </nav>
 
         <button class="theme-toggle" type="button"
@@ -156,6 +157,66 @@
         </div>
     </section>
 
+
+<!-- задание 9 -->
+
+   <section id="blog" class="section section-soft">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="section-label">МОЙ БЛОГ</p>
+                <h2>Последние <em>публикации.</em></h2>
+            </div>
+
+            <p class="section-intro">
+                Заметки о веб-разработке, обучении и создании проектов.
+            </p>
+
+        </div>
+
+        <div class="blog-controls">
+
+            <input
+                type="text"
+                id="blog-search"
+                placeholder="Поиск публикаций..."
+            >
+
+            <select id="blog-author">
+                <option value="">Все авторы</option>
+            </select>
+
+        </div>
+
+        <p id="blog-status" role="status" hidden></p>
+
+        <div id="blog-list" class="blog-grid"></div>
+
+        <div class="blog-buttons">
+
+            <button id="blog-retry" class="button button-outline" type="button" hidden>
+                Повторить загрузку
+            </button>
+
+            <button id="blog-more" class="button button-primary" type="button" hidden>
+                Показать ещё
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
     <!-- 2. Раздел обо мне -->
     <section class="section container about" id="about">
 
@@ -267,6 +328,7 @@
         </div>
 
         <!-- Карточки будут создаваться через JavaScript -->
+        <p id="services-status" role="status" hidden></p>
         <div class="cards" id="services-list"></div>
 
     </div>
@@ -413,6 +475,8 @@
 
 
     <!-- Здесь JavaScript будет создавать карточки -->
+    <p id="projects-status" role="status" hidden></p>
+    <button id="retry" type="button" hidden>Повторить</button>
     <div class="projects-grid" id="projects-list">
 
     </div>
@@ -708,6 +772,7 @@
                 </p>
             </div>
 
+            <p id="reviews-status" role="status" hidden></p>
             <div class="review-card" id="review-card">
 
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>

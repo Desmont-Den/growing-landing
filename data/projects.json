@@ -1,0 +1,123 @@
+
+[
+    {
+        "id": "p01",
+        "title": "Creative Studio",
+        "description": "Современный лендинг творческой студии с адаптивной сеткой.",
+        "category": "landing",
+        "technologies": ["HTML", "CSS", "JavaScript"],
+        "rating": 5,
+        "year": 2026,
+        "image": "creative-studio.webp"
+    },
+    {
+        "id": "p02",
+        "title": "Travel Landing",
+        "description": "Страница туристического сервиса с яркими блоками и маршрутами.",
+        "category": "landing",
+        "technologies": ["HTML", "CSS"],
+        "rating": 4,
+        "year": 2025,
+        "image": "travel-landing.webp"
+    },
+    {
+        "id": "p03",
+        "title": "Coffee House",
+        "description": "Лендинг небольшой кофейни с меню и контактной информацией.",
+        "category": "landing",
+        "technologies": ["HTML", "CSS", "JavaScript"],
+        "rating": 5,
+        "year": 2026,
+        "image": "coffe-house.jpg"
+    },
+    {
+        "id": "p04",
+        "title": "Green Energy",
+        "description": "Информационная страница об экологичных решениях.",
+        "category": "landing",
+        "technologies": ["HTML", "CSS"],
+        "rating": 3,
+        "year": 2024,
+        "image": "green-energy.webp"
+    },
+    {
+        "id": "p05",
+        "title": "Sneaker Shop",
+        "description": "Каталог обуви с карточками товаров.",
+        "category": "shop",
+        "technologies": ["HTML", "CSS", "JavaScript"],
+        "rating": 5,
+        "year": 2026,
+        "image": "sheaker-shop.jpg"
+    },
+    {
+        "id": "p06",
+        "title": "Book Store",
+        "description": "Макет книжного магазина с разделами и подборками книг.",
+        "category": "shop",
+        "technologies": ["HTML", "CSS"],
+        "rating": 4,
+        "year": 2025,
+        "image": "bookshop.jpg"
+    },
+    {
+        "id": "p07",
+        "title": "Gadget Market",
+        "description": "Магазин техники с карточками устройств.",
+        "category": "shop",
+        "technologies": ["HTML", "CSS", "React"],
+        "rating": 5,
+        "year": 2026,
+        "image": "gadget-market.jpg"
+    },
+    {
+        "id": "p08",
+        "title": "Plant Store",
+        "description": "Витрина комнатных растений с каталогом товаров.",
+        "category": "shop",
+        "technologies": ["HTML", "CSS", "JavaScript"],
+        "rating": 3,
+        "year": 2024,
+        "image": "plant-store.jpg"
+    },
+    {
+        "id": "p09",
+        "title": "Task Manager",
+        "description": "Приложение для организации задач.",
+        "category": "app",
+        "technologies": ["HTML", "CSS", "JavaScript", "React"],
+        "rating": 5,
+        "year": 2026,
+        "image": "task-manager.jpg"
+    },
+    {
+        "id": "p10",
+        "title": "Weather App",
+        "description": "Интерфейс погодного приложения.",
+        "category": "app",
+        "technologies": ["HTML", "CSS", "JavaScript"],
+        "rating": 4,
+        "year": 2025,
+        "image": "weather-app.jpg"
+    },
+    {
+        "id": "p11",
+        "title": "Study Planner",
+        "description": "Планировщик учебных занятий и личных целей.",
+        "category": "app",
+        "technologies": ["HTML", "CSS", "React"],
+        "rating": 5,
+        "year": 2026,
+        "image": "study-planner.jpg"
+    },
+    {
+        "id": "p12",
+        "title": "Finance Tracker",
+        "description": "Учебный интерфейс для учёта расходов и доходов.",
+        "category": "app",
+        "technologies": ["HTML", "CSS", "JavaScript"],
+        "rating": 4,
+        "year": 2024,
+        "image": "finance-tracker.png"
+    }
+]

@@ -2179,3 +2179,126 @@ body.dark footer p:has(#session-visits) {
     color: #b91c1c;
 }
 
+
+/* задание 9 */
+
+/* ==========================================
+   ЛАБОРАТОРНАЯ РАБОТА №15
+   BLOG
+========================================== */
+
+.blog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.blog-controls input,
+.blog-controls select {
+    min-width: 220px;
+    padding: .9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    background: white;
+    color: var(--ink);
+    font: inherit;
+    outline: none;
+}
+
+.blog-controls input:focus,
+.blog-controls select:focus {
+    border-color: var(--accent);
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 35, 80, .10);
+}
+
+.blog-author {
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.blog-card h3 {
+    margin: 1rem 0 .7rem;
+    font-family: Manrope, sans-serif;
+    font-size: 1.25rem;
+}
+
+.blog-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: .9rem;
+}
+
+.blog-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+body.dark .blog-card {
+    background: #182642;
+    border-color: #35415b;
+}
+
+body.dark .blog-card h3 {
+    color: white;
+}
+
+body.dark .blog-controls input,
+body.dark .blog-controls select {
+    background: #182642;
+    color: white;
+    border-color: #35415b;
+}
+
+@media (max-width: 900px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-controls {
+        flex-direction: column;
+    }
+
+    .blog-controls input,
+    .blog-controls select {
+        width: 100%;
+    }
+}
+
+.blog-list {
+    align-items: start;
+}
+
+.blog-card {
+    align-self: start;
+}

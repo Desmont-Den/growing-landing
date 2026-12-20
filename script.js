@@ -450,6 +450,12 @@ function renderServices(services) {
         servicesList.appendChild(createServiceCard(services[i], i));
     }
 }
+
+// лаба 15 задание 5
+export function setServices(data) {
+    developer.services = data;
+    renderServices(developer.services);
+}
 renderServices(developer.services);
 
 
@@ -601,7 +607,7 @@ for (const button of questions) {
 
 //11
 
-const reviews = [
+let reviews = [
     {
         text: "Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!",
         author: "Алина М.",
@@ -682,6 +688,19 @@ function renderSlide() {
 
 }
 
+// лаба 15 задание 5 
+export function setReviews(data) {
+    reviews = data;
+    currentIndex = 0;
+
+    if (reviews.length > 0) {
+        renderSlide();
+        startSlider();
+    } else {
+        stopSlider();
+    }
+}
+
 //13-15
 
 const prevButton = document.querySelector("#prev-review");
@@ -736,6 +755,7 @@ renderSlide();
 // Задание 10. Управление таймером слайдера.
 
 const slider = document.querySelector("#reviews");
+
 // Храним ID таймера.
 let intervalId = null;
 
@@ -749,6 +769,7 @@ function startSlider() {
 
     intervalId = setInterval(nextSlide, 2000);
 }
+
 // Останавливаем автоматическое переключение.
 function stopSlider() {
 
@@ -756,6 +777,7 @@ function stopSlider() {
 
     intervalId = null;
 }
+
 // Остановка при наведении курсора.
 slider.addEventListener("mouseenter", stopSlider);
 
@@ -782,7 +804,7 @@ startSlider();
 
 // Задание 01. Массив из 12 объектов-проектов.
 
-const projects = [
+let projects = [
     {
         id: "p01",
         title: "Creative Studio",
@@ -1129,7 +1151,6 @@ favoriteButton.addEventListener("click", function() {
     // Сохраняем избранное.
     localStorage.setItem("favorites", JSON.stringify(favorites));
 
-    updateFavoritesButton();
 
     // Обновляем карточки.
     updateProjects();
@@ -1368,6 +1389,13 @@ function updateProjects() {
     updateEmptyState(filteredProjects);
 }
 
+// лаба 15 задание 5 
+
+export function setProjects(data) {
+    projects = data;
+    updateProjects();
+}
+
 
 // Нажатия на кнопки категорий.
 
@@ -1429,11 +1457,9 @@ showMoreButton.addEventListener("click", showMore);
 
 updateProjects();
 // лаба 14
-    // Задание 8. Фильтр избранного.
+    // Задание 08. Фильтр избранного.
 
 const favoritesFilter = document.querySelector("#favorites-filter");
-
-
 
 favoritesFilter.addEventListener("click", function() {
 
@@ -1445,12 +1471,6 @@ favoritesFilter.addEventListener("click", function() {
 
     updateProjects();
 });
-// Обновляем цифру на кнопке.
-function updateFavoritesButton() {
-    favoritesFilter.textContent = "Избранное (" + favorites.length + ")";
-}
-
-updateFavoritesButton();
 
 
 // Обновляем статистику.
@@ -1787,7 +1807,7 @@ contactForm.addEventListener("submit", async function(event) {
 setState("loading", "Отправляем...");
 
 try {
-    const result = await sendForm(true);
+    const result = await sendForm(false);
 
     // Очищаем форму после успешной отправки.
     contactForm.reset();
@@ -2115,25 +2135,45 @@ consentInput.addEventListener("change", function() {
 
 // Задание 14. Автоматический выбор услуги
 
-const serviceButtons = document.querySelectorAll(".service-button");
+// const serviceButtons = document.querySelectorAll(".service-button");
 
-serviceButtons.forEach(function(button) {
+// serviceButtons.forEach(function(button) {
 
-    button.addEventListener("click", function() {
+//     button.addEventListener("click", function() {
 
-        const service = button.dataset.service;
+//         const service = button.dataset.service;
 
-        serviceInput.value = service;
+//         serviceInput.value = service;
 
-        document.querySelector("#contact").scrollIntoView({
-            behavior: "smooth"
-        });
+//         document.querySelector("#contact").scrollIntoView({
+//             behavior: "smooth"
+//         });
 
-        nameInput.focus();
+//         nameInput.focus();
+//     });
+
+// });
+
+const servicesList = document.querySelector("#services-list");
+
+servicesList.addEventListener("click", function(event) {
+
+    const button = event.target.closest(".service-button");
+
+    if (!button) {
+        return;
+    }
+
+    const service = button.dataset.service;
+
+    serviceInput.value = service;
+
+    document.querySelector("#contact").scrollIntoView({
+        behavior: "smooth"
     });
 
+    nameInput.focus();
 });
-
 
 ////////////////.............
 /////////////////////////////////////
@@ -2158,7 +2198,7 @@ messageInput.addEventListener("input", function() {
     localStorage.setItem("draft", messageInput.value);
 });
 
-// лаба 14
+
 // Задание 06. SessionStorage
 
 const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
