@@ -320,6 +320,22 @@
             </p>
         </div>
 
+
+          <div class="search-field">
+    <label for="project-search">Поиск проектов</label>
+
+    <div class="search-wrapper">
+        <input
+            type="search"
+            id="project-search"
+            placeholder="Название, описание или технология..."
+        >
+
+        <button type="button" id="clear-search">
+            Очистить
+        </button>
+    </div>
+</div>
         <div class="portfolio-controls" aria-label="Инструменты портфолио">
 
             <div class="portfolio-filters" id="project-filters">
@@ -336,7 +352,11 @@
 
                 <button type="button" class="category"
                         data-category="portfolio" >Портфолио</button>
+                        
+                <button type="button" id="favorites-filter">
+                        ♥ Избранное</button>
             </div>
+            
 
                     <!-- Фильтр по технологиям -->
         <div class="portfolio-select">
@@ -431,21 +451,7 @@
 
 
 
-            <div class="search-field">
-    <label for="project-search">Поиск проектов</label>
-
-    <div class="search-wrapper">
-        <input
-            type="search"
-            id="project-search"
-            placeholder="Название, описание или технология..."
-        >
-
-        <button type="button" id="clear-search">
-            Очистить
-        </button>
-    </div>
-</div>
+          
 
 
 
@@ -874,9 +880,13 @@
 
     <small class="field-error" id="consent-error" aria-live="polite"></small>
 
-    <button class="button button-primary" type="submit">
+    <button class="button button-primary" id="send-btn" type="submit">
         Отправить сообщение ↗
     </button>
+    <div id="form-status" role="status" hidden>
+    <span class="spinner" hidden></span>
+    <span id="status-text"></span>
+</div>
 
     <p class="form-note">
         Заполнение формы демонстрационное. Данные не отправляются на сервер.
@@ -903,6 +913,11 @@
 
         <a href="#top">Наверх ↑</a>
     </div>
+
+    <p>
+    Загрузок в этой вкладке:
+    <span id="session-visits">0</span>
+</p>
 </footer>
 
 </body>
