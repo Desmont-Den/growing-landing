@@ -1,0 +1,192 @@
+@import 'variables2';
+@import 'mixins2';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-main;
+  font-size: $font-size-base;
+  line-height: 1.5;
+  color: $dark;
+  background: $light;
+}
+
+.header {
+  background: linear-gradient(135deg, $primary, $secondary);
+  color: rgb(255, 255, 255);
+  padding: $padding;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+
+    a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+  }
+}
+
+.hero {
+  background: linear-gradient(135deg, $primary, $secondary);
+  color: white;
+  padding: 90px 20px;
+
+  .container {
+   max-width: 1200px;
+   margin: 0 auto;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 50px;
+   align-items: center;
+  }
+  h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+  .hero-image {
+    @include card;
+    padding: 10px;
+    transform: 0.3s;
+   
+    &:hover {
+        transform: rotate(0deg) translateY(-6px);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+    }
+  }
+}
+
+.btn {
+    @include button;
+    background: $accent;
+    color: $dark;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0.18, 0.12, 0, 0.18);
+    }
+}
+
+.section {
+    padding: 70px 20px;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 34px;
+        margin-bottom: 35px0;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.product-card {
+  @include card  ;
+  padding: 24px;
+  transition: 0.3s;
+
+  &:hover {
+    transform: translateY(-10px);
+  }
+
+  .icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, $primary, $secondary);
+    color: white;
+    font-size: 25px;
+    margin-bottom: 18px;
+  }
+
+  h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #666;
+  }
+}
+
+.about {
+  background: white;
+
+  .about-box {
+    @include card ;
+    padding: 35px;
+
+    p {
+      margin-bottom: 14px;
+    }
+  }
+}
+
+.footer {
+  background: $dark;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+@media (max-width: 800px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .header .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

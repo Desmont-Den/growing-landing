@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне | Growing Landing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="about.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html"><span>Growing</span> Landing</a>
+        <nav class="navbar">
+            <a href="index.html">Главная</a>
+            <a class="active" href="about.html">Обо мне</a>
+        </nav>
+    </header>
+
+    <main class="about-main">
+        <section class="profile-card">
+            <div class="profile-copy">
+                <p class="eyebrow">ОБО МНЕ</p>
+                <h1 id="name">Загрузка...</h1>
+                <p class="profession" id="profession"></p>
+                <div class="profile-facts">
+                    <span><span aria-hidden="true">⌖</span> <b id="city"></b></span>
+                    <span><span aria-hidden="true">◷</span> <b id="age"></b> лет</span>
+                    <span><span aria-hidden="true">▣</span> <b id="student"></b></span>
+                </div>
+                <p class="profile-description" id="description"></p>
+            </div>
+            <div class="profile-illustration" aria-label="Декоративная иллюстрация">
+                <div class="avatar-circle"><span>👨‍💻</span></div>
+                <div class="avatar-caption">Learning something new</div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <h2>Моя статистика</h2>
+                <p>Немного цифр о моём обучении и проектах</p>
+            </div>
+            <div class="stats-grid">
+                <article class="stat-card blue">
+                    <div class="stat-icon">▱</div>
+                    <strong id="total-projects">6</strong>
+                    <h3>Всего проектов</h3>
+                    <p>Завершённые и новые</p>
+                </article>
+                <article class="stat-card green">
+                    <div class="stat-icon">✓</div>
+                    <strong id="projects">5</strong>
+                    <h3>Завершено</h3>
+                    <p>Готовые проекты</p>
+                </article>
+                <article class="stat-card purple">
+                    <div class="stat-icon">▥</div>
+                    <strong id="average">3</strong>
+                    <h3>В среднем за месяц</h3>
+                    <p>Проектов за период</p>
+                </article>
+                <article class="stat-card yellow">
+                    <div class="stat-icon">▦</div>
+                    <strong id="months">1.5</strong>
+                    <h3>Месяцев обучения</h3>
+                    <p>Продолжаю развиваться</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block details-section">
+            <h2>Информация обо мне</h2>
+            <div class="details-card">
+                <div class="detail-row"><span>Имя</span><strong id="detail-name"></strong></div>
+                <div class="detail-row"><span>Профессия</span><strong id="detail-profession"></strong></div>
+                <div class="detail-row"><span>Город</span><strong id="detail-city"></strong></div>
+                <div class="detail-row"><span>Возраст</span><strong id="detail-age"></strong></div>
+                <div class="detail-row"><span>Студент</span><strong id="detail-student"></strong></div>
+                <div class="detail-row"><span>Проект</span><strong id="project-name"></strong></div>
+            </div>
+        </section>
+
+        <section class="section-block text-section">
+            <h2 id="profession-title">Моя профессия</h2>
+            <div class="text-card">
+                <p id="sentence-plus"></p>
+                <p id="sentence-template"></p>
+                <p id="text-before-change" class="muted"></p>
+            </div>
+        </section>
+
+        <section class="section-block calculations-section">
+            <h2>Результаты вычислений</h2>
+            <div class="calculations-card">
+                <p id="new-projects"></p>
+                <p id="remaining-projects"></p>
+                <p id="multiplication"></p>
+                <p id="remainder"></p>
+                <p id="conversion"></p>
+                <p id="string-conversion"></p>
+            </div>
+        </section>
+
+        <a class="back-button" href="index.html"><span aria-hidden="true">←</span> На главную</a>
+    </main>
+
+    <footer class="site-footer">Growing Landing <span>Лабораторная работа №6 · JavaScript</span></footer>
+</body>
+</html>
